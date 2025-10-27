@@ -1,0 +1,39 @@
+A full-stack, realtime inventory management system built with Supabase, Streamlit, and JavaScript frontend. 
+Supports product tracking, image uploads, and audit logging — with instant sync across backend and frontend.
+
+Features
+- ✅ Add/Edit/Delete products via Streamlit
+- ✅ Upload product images to Supabase Storage
+- ✅ Realtime frontend sync using Supabase channel
+- ✅ Audit logs for every change (INSERT/UPDATE/DELETE)
+- ✅ RLS-secured backend with anon key frontend
+- ✅ Live dashboard with image previews and change tracking
+
+Tech Stack
+- Supabase: Database, Auth, Storage, Realtime
+- Streamlit: Python dashboard for backend operations
+- HTML + JS: Frontend viewer with realtime updates
+
+Setup Instructions
+1. Supabase
+- Create a new project
+- Add tables: products, audit_logs
+- Enable Realtime on both tables (Insert, Update, Delete)
+- Create public bucket: product-images
+- Add image_url column to products
+- Set RLS policies:
+-- Allow read access for public frontend
+CREATE POLICY "Allow read for all" ON products FOR SELECT USING (true);
+CREATE POLICY "Allow read for all" ON audit_logs FOR SELECT USING (true); 
+
+2. Streamlit Backend 
+Install dependencies:
+pip install streamlit supabase 
+
+Run the dashboard:
+streamlit run app.py 
+
+3. Frontend Viewer
+- Open index.html in browser
+- Ensure main.js includes your Supabase URL and anon key
+- Realtime updates will reflect instantly
